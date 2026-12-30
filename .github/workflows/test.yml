@@ -44,14 +44,14 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: always() && steps.convert_junit.outcome == 'success'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
 
       - name: Upload test results to Codecov
         if: always() && steps.convert_junit.outcome == 'success'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: junit.xml
