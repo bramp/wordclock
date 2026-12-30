@@ -79,4 +79,28 @@ jobs:
         run: flutter pub get
 
       - name: Run golden tests
+        id: golden_tests
         run: flutter test --tags mac
+
+      - name: Upload golden failure diffs
+        if: failure() && steps.golden_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: golden-test-failures
+          path: test/failures
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Regenerate goldens for artifact
+        if: failure() && steps.golden_tests.outcome == 'failure'
+        continue-on-error: true
+        run: flutter test --tags mac --update-goldens
+
+      - name: Upload updated goldens
+        if: failure() && steps.golden_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: updated-goldens
+          path: test/goldens
+          if-no-files-found: ignore
+          retention-days: 7
